@@ -7,6 +7,14 @@ description: Use when planning experiments, exploring data, interpreting results
 
 Keep one ledger for the investigation. Use the project's existing log, create `research-ledger.md` or write dated entries in the conversation if that's where the work happens. When you resume, check what the team has already tried, which results informed the current hypothesis and what evidence remains unused.
 
+## When several experiments serve one goal
+
+Record the goal once, including what counts as success, how you'll choose among candidates, what the budget covers and when the search ends. Reserve evidence for the final assessment. You can decide what to try next as you learn, provided you save each new prediction before testing it.
+
+After each trial, record what happened to your prediction, which candidate now leads and how much of the budget remains. Before spending another trial, explain how it could change the decision. If the last change improved one measure while another still prevents success, consider targeting the remaining obstacle directly.
+
+If agents are part of what you're studying, save the instructions and starting material each received. Record the model and settings you can verify, the tools and budget available to each agent, and any intervention during the run. Mark missing details as unknown.
+
 ## Before you look at the result
 
 Start a dated entry with the question and what prompted it. If you're exploring, record what you intend to examine and how far you'll search. A pattern you discover can motivate a hypothesis for a later test.
