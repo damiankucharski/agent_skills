@@ -1,28 +1,28 @@
 ---
 name: preregistered-scientific-research
-description: Use the scientific method to plan experiments, investigate a question or interpret findings. Keep a chronological research ledger that separates predictions made before each test from conclusions drawn afterwards.
+description: Use when planning experiments, exploring data, interpreting results or continuing a scientific investigation. Keep a chronological research ledger so readers can tell what was predicted before each test and what was learned afterwards.
 ---
 
 # Preregistered scientific research
 
-Keep one research ledger for the investigation. Use the existing log or create `research-ledger.md`. If you only have the conversation, use dated messages. When you resume, read the last entry to see what the team has already tried, what remains uncertain and which evidence is still available for an independent test.
+Keep one ledger for the investigation. Use the project's existing log, create `research-ledger.md` or write dated entries in the conversation if that's where the work happens. When you resume, check what the team has already tried, which results informed the current hypothesis and what evidence remains unused.
 
-## Before running an experiment
+## Before you look at the result
 
-Start a dated entry with the observation that prompted the question. Explain what you think is happening and what else could account for it. Choose a comparison where the explanations predict different outcomes. If they predict the same thing, refine the question or change the experiment.
+Start a dated entry with the question and what prompted it. If you're exploring, record what you intend to examine and how far you'll search. A pattern you discover can motivate a hypothesis for a later test.
 
-**Save the prediction and its consequences before you see the result.** Describe what you expect to measure, how large a difference would matter and why. Decide what would count against your hypothesis, what would leave the question open and what you would do in each case.
+Once you have a hypothesis, **save the prediction and the decisions that depend on it before running the experiment**. Give a colleague enough information to answer three questions.
 
-Give the next researcher enough information to repeat the test. Record what you will vary, what stays fixed, how you will measure the effect and when you will stop. Include a way to check that the experiment actually changes what you intended. Link to the exact procedure and inputs when that is clearer than describing them in prose.
+- **What do you expect?** Explain the hypothesis in terms of something you can observe. If you're trying to explain a finding, identify a plausible alternative and choose a comparison where the two explanations predict different results.
+- **How will you test it?** Describe what varies, what stays fixed, which observations count as independent, how you'll measure the effect and when you'll stop. Specify how you'll check that the comparison works as intended and what would invalidate the test. Link to the procedure and inputs where useful.
+- **What would change your mind?** Decide which results would support the prediction, contradict it or leave the question open. Account for uncertainty in that decision. If a minimum effect matters, explain where it comes from. When the goal is to estimate an effect, report its size and precision without inventing a cutoff.
 
-If you are still exploring, record the question and the scope of the search. Use what you discover to formulate a prediction you can test on fresh evidence.
+## Once you have the evidence
 
-## After the experiment
+Append the measurements and their source, keeping the original plan intact. Record any failed checks or changes to the procedure, what you had already seen when you made each change and which conclusions are still justified.
 
-Append the observations and a link to the underlying results. Compare them with your original prediction, including the size and uncertainty of the effect. If a check failed or you changed the procedure, record why, what you had already seen and how that affects the conclusion. Preserve the earlier entry.
+Apply the decision rule you recorded. Explain how closely the result matched your prediction and what remains uncertain. If several explanations still fit, leave the cause open and suggest a comparison that could distinguish them.
 
-State what the evidence supports and which alternatives remain plausible. When a result is inconclusive, identify what prevented a decision and how the next experiment could resolve it.
+When you continue, distinguish the follow-ups you planned in advance from ideas prompted by the results. Treat a new explanation as a hypothesis for the next entry. Say what it predicts and which fresh evidence could challenge it. Repeating an analysis can check your calculations, but independent confirmation requires evidence that played no part in choosing the hypothesis.
 
-An explanation that first occurred to you after seeing the result is a hypothesis for the next entry. Specify what it predicts and which fresh evidence could challenge it. This applies equally to explanations suggested by another agent.
-
-Daniel Lakens, [Preregistration and Transparency](https://lakens.github.io/statistical_inferences/13-prereg.html).
+Further reading — Daniel Lakens, [Preregistration and Transparency](https://lakens.github.io/statistical_inferences/13-prereg.html).
