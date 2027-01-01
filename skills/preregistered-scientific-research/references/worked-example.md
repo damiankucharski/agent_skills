@@ -1,25 +1,34 @@
-# Does an index help readers find a setting?
+# Did the longer search overfit?
 
-Illustrative design with invented numbers. The aim is to distinguish a useful navigation aid from practice on the same task.
+Imagine that an evolutionary algorithm searches for a tree that combines several classifiers. At each generation it scores candidate trees on the same set of labeled examples and uses those scores to decide which trees survive.
 
-## Plan
+Suppose we saved the leading tree halfway through the search and again at the end. Compared with the first tree, the second scored better on the selection sample and worse on a test set from a different population. The search may have learned quirks of the examples it kept seeing, or it may have picked up a pattern that genuinely helps in the original population but carries over poorly to the new one.
 
-A pilot suggested that readers were faster on their second attempt after an index was added. Practice alone could account for that improvement. Recruit first-time readers from the product’s English-speaking user panel and randomly assign each to one version of the manual. Each reader gets one attempt at the same lookup task. The pages and wording stay identical apart from the index. The index hypothesis predicts shorter times with the index. Practice alone predicts no systematic difference on a first attempt.
+## A plan for the next comparison
 
-Measure seconds from display of the lookup question to submission of the first correct setting name, capped at 120 seconds. Count a timeout or abandonment as 120. Use the mean time without the index minus the mean time with it. Positive values favor the index. The team would maintain the index for a saving of more than five seconds per lookup.
+> I suspect the later tree learned quirks of the selection sample. If I’m right, its advantage should disappear on fresh examples from the same population. If the change in population explains the reversal, the later tree should still win on those examples.
+>
+> I’ll evaluate the two saved trees on the same untouched sample from the original population. I’ll use the same label definition, class order, preprocessing and loss as in the earlier run. Before opening the scores, I’ll check that the sample comes from the intended source and shares no subjects with any data used to train or select the models.
 
-Assume a planning standard deviation of 20 seconds per group from separate pilot data. With 128 independent readers per group, the anticipated 95% interval half-width is about 4.9 seconds (1.96 × 20 × √(2/128)). Actual precision can differ. Fix the sample at 256 assignments in random balanced order and analyze once with a two-sided 95% Welch interval. No subgroup tests or interim decisions.
+The new sample is the key to this experiment. Trying another search seed on the old examples would tell us how sensitive the search is to its starting point. It would leave the original question unanswered.
 
-Before enrollment verify page identity, assignment and timing on dummy sessions. If the assigned version was served incorrectly or timing records are missing, suspend the decision and audit the failure. Keep the original assignments and log any rerun separately.
+## Deciding what the evidence would mean
 
-| Interval for seconds saved, after checks pass | Decision |
+Suppose the outcome is Brier loss, where lower is better. Define the gain as the earlier tree’s loss minus the later tree’s loss. For this example, assume one observation per independent subject and an existing reserve sample of fixed size. With a sufficiently large sample, we can use all eligible subjects once and compute a 95% t interval for the mean of the paired differences. We will analyze the sample once, after scoring both trees.
+
+| Result on the fresh sample | What we could conclude |
 | --- | --- |
-| Entirely above 5 | Adopt for this task and replicate on a different lookup. |
-| Upper end at or below 5 | The evidence weighs against a saving above the maintenance threshold. If entirely below zero, investigate a slowdown. |
-| Otherwise | The practical decision remains open. Plan a fresh study if greater precision would change it. |
+| The interval lies above zero. | The later tree retains an advantage in the original population. Some of the original gain could still be due to overfitting. |
+| The interval lies below zero. | The later tree performs worse even in the original population. A difference between populations alone cannot explain the reversal. |
+| The interval includes zero. | The direction remains uncertain. Check whether the interval is narrow enough to rule out a gain that would matter in practice. |
+| The reserve sample contains subjects used for selection. | Resolve the overlap before treating the sample as independent. If scores were already visible, document the exposure and any change to the plan. |
 
-## Three hypothetical readings
+For example, an interval from −0.008 to 0.014 would allow both a loss of 0.008 and a gain of 0.014. Calling that “no improvement” could hide a useful gain. In a real study, decide how large a gain would justify the longer search and check whether the sample can resolve it. Save that threshold, the tree IDs, data revision, eligibility criteria and exact scoring procedure with the plan.
 
-An interval of [7, 16] supports adoption. An interval of [1, 4] suggests a benefit too small to justify maintenance. An interval of [2, 12] leaves the decision open even though it excludes zero.
+## A possible follow-up
 
-All three concern the specific task. A claim that alphabetical ordering caused the effect would require another comparison, such as an index with the same links in a different order.
+Suppose the later tree wins on the fresh sample. When we inspect the tree, we notice that it relies heavily on a classifier that performs well for a rare class. Perhaps the later tree benefits mainly on that class, and the class is less common in the target population.
+
+That idea came from inspecting the result. For the next experiment we can make a specific prediction. If we reduce the weight of the rare class while keeping the examples within each class fixed, the later tree’s advantage should shrink. We can test that prediction on fresh labeled examples and separately check whether the class really is less common in the target population.
+
+Even a clear result concerns these two trees. To learn whether longer searches generally hurt, we would need to repeat the training and selection procedure on independent samples with both search budgets chosen in advance.

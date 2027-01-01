@@ -1,48 +1,32 @@
 ---
 name: preregistered-scientific-research
-description: Plan, run, interpret or audit scientific investigations in any field. Use for hypotheses, experiment requests, replications, unexpected results and decisions about the next study. Record predictions and decision rules before collecting or inspecting the evidence that will test them. For predictive modeling, combine with ml-experimental-design when available.
+description: Use when planning or running experiments, interpreting unexpected findings, reviewing evidence or deciding what to test next. Record predictions before seeing the results and use them to judge what the experiment actually established.
 ---
 
 # Preregistered scientific research
 
-Before you run a study, write down what you expect to observe and which finding would change your mind. If the same explanation can accommodate every outcome, design a sharper comparison.
+An agent can often give a convincing explanation for either outcome of an experiment. Before you run it, write down which outcome you expect, why you expect it and what you would conclude if the opposite happened.
 
-## Establish what is still unknown
+## Planning the next experiment
 
-Read the research log, prior plans, results and any relevant primary sources. Check what the user, collaborators and previous agents have already seen, including aggregate scores and selection decisions. Record gaps in that history. A new agent or a new analysis of the same observations does not make the evidence independent.
+Start with the observation that prompted the question. Read the earlier work so you know which explanations the team has already considered and which results helped shape them.
 
-Choose the mode that matches the question.
+Suppose a longer search finds a model that scores better on the examples used to select it and worse on a test set from a different population. Overfitting seems plausible. The model might also have learned a pattern that holds in the original population and changes in the new one. Both explanations fit the result we already have.
 
-- **Exploration or pilot.** State the question, what the pilot will measure, the budget and which decision it will inform. Use it to learn about feasibility, plausible effects or failure modes. Carry any new explanation forward as a prediction for a fresh test.
-- **Confirmation.** Identify the untouched observations or other independent evidence, then save the plan below before collection or access to the relevant outcomes. For existing data, document who has seen what and how the analysis was chosen.
-- **Review of completed work.** Find the plan that existed at the time. If none survives, describe the evidence and its limits, then propose a prospective check. Never backdate a prediction.
+A useful next experiment is to compare the same two models on fresh examples from the original population. If the later model still wins there, at least some of its gain generalizes. If it loses there too, the change in population alone cannot explain the reversal. The [worked example](references/worked-example.md) shows what to do when the comparison is too close to call.
 
-## Make the prediction testable
+Look for that distinction in the user’s own problem. If every plausible outcome would lead you to the same conclusion, change the experiment while you still have the chance.
 
-Use the [study record](assets/study-record.md) for a substantive experiment. A short investigation can fit in a few lines if another researcher could execute it and reach the same decision. For an example, see [testing a documentation change](references/worked-example.md).
+## Before you run it
 
-1. Specify the population, claim and effect of interest. Explain why the effect would matter. For a mechanism claim, write the strongest plausible rival explanation and a comparison where their predictions differ.
-2. Describe the intervention, baseline, controls and measurements. Check that the manipulation actually changes the intended property. Identify the independent unit and any dependencies. A more precise measurement of the wrong quantity cannot settle the question.
-3. Predict the direction and, where justified, the magnitude or ordering of effects. Write the conclusion and next action for support, contradiction, ambiguous evidence and failed controls **before running**. If the rivals make the same prediction, narrow the claim or change the experiment.
-4. Specify how observations become a result. Resolve choices about sampling, stopping, exclusions, missing data, repeated looks, multiple comparisons and uncertainty. Justify statistical thresholds with the application and design. For a deterministic claim, specify the domain, exact check or counterexample and what cases remain uncovered.
-5. Try to break the plan with hypothetical results. Could two analysts choose different metrics or exclusions and both claim they followed it? Could a broken intervention pass? Resolve these issues while the outcomes are still hidden.
+Save a [short plan](assets/study-record.md) in the project’s research log or, if you only have the conversation, in a message before the first measurement. A colleague reading it should be able to repeat the comparison, tell which result would change your mind and recognize when the evidence is too weak to decide.
 
-## Preserve the order of events
+If you are exploring where a method fails, describe what you will examine and when you will stop. You can use those observations to develop a hypothesis and reserve fresh evidence to test it.
 
-Save the dated plan in the project's research log with a stable identifier and the code and data versions. If only chat is available, put the plan in a visible message before executing. A local note or Git commit is an internal record. Claim public registration only when a registry record exists. Respect the project's sharing permissions.
+## Interpreting the result
 
-For a series of experiments, distinguish the fixed comparisons from the decisions you intend to make adaptively. Keep one ledger of tried variants, including trials run by other agents. If the next question depends on this result, write the next plan after closing this round and before opening its new evidence.
+Report what you predicted alongside what you observed. Explain how much uncertainty remains and which explanations the comparison could rule out. Keep the original plan and the results of failed attempts. If a control failed or you changed the procedure, record what you knew at the time and how that affects the conclusion.
 
-When the plan is ready and the user requested execution, proceed within the agreed budget. Preserve raw outputs, failures and the exact run instructions. Link each run to the original plan. If an assumption fails, record what changed, when, why, which outcomes were visible and how the change affects the inference. Keep the original result where meaningful. Explain why an invalid analysis was abandoned.
+**An explanation that first occurred to you after seeing the result becomes a hypothesis for the next experiment.** Write down what it predicts on fresh evidence before testing it. The same rule applies when another agent made the discovery. When reviewing completed work, check which predictions were actually recorded before the measurements.
 
-## Draw the narrowest justified conclusion
-
-Report the original prediction beside the observation, uncertainty and control results. Apply the saved decision rule even when the result disappoints. Distinguish an interval that rules out a useful effect from one too wide to decide. A successful prediction supports a mechanism only to the extent that the design separates it from its rivals.
-
-If a surprise suggests a mechanism, label it a new hypothesis. Describe one observation on which it disagrees with a rival and start a new record before collecting that evidence. When the evidence is inconclusive, identify whether the next step requires a better measurement, a stronger control or greater precision. Stop when the budget is spent or no available comparison can resolve the question.
-
-For a handoff, leave the plan, deviations, results, unresolved alternatives and remaining untouched data together. Include null results and abandoned attempts.
-
-## Methodological basis
-
-Daniel Lakens, [Preregistration and Transparency](https://lakens.github.io/statistical_inferences/13-prereg.html), especially §§13.2, 13.5–13.7, discusses what makes a test informative, how to disclose changes and when exploration is appropriate. The handoff procedure above adapts those ideas to work shared across agents.
+Daniel Lakens explains [why timing matters](https://lakens.github.io/statistical_inferences/13-prereg.html#the-value-of-preregistration), [how to report deviations](https://lakens.github.io/statistical_inferences/13-prereg.html#deviating-from-a-preregistration) and [when to explore](https://lakens.github.io/statistical_inferences/13-prereg.html#sec-readytopreregister).

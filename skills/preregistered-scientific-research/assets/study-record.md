@@ -1,33 +1,25 @@
-# Study ID and question
+# [The question this experiment should answer]
 
-## Plan saved before examining the outcome
+Use the project's existing format if it has one. A few sentences under each heading are usually enough for a small experiment.
 
-- Date, author, mode and earlier records
-- Evidence already seen and how it influenced this plan
-- Fresh evidence reserved for this test and who has access
-- Claim, scope, strongest rival and why the distinction matters
-- Predicted result under each explanation, including the control
-- Intervention, comparison, allocation and independent unit
-- Primary measurement, effect definition, direction and units
-- Sample size rationale or exact domain, budget and stopping rule
-- Analysis, uncertainty, repeated tests, exclusions and missing observations
-- Validity checks, failure criteria and analysis of deviations
-- Data, code, environment and instructions for reproducing the test
+## What we know so far
 
-| Outcome | Observable criterion | Permitted conclusion | Next action |
-| --- | --- | --- | --- |
-| Supports the prediction | | | |
-| Contradicts it | | | |
-| Inconclusive | | | |
-| Invalid measurement or control | | | |
+Describe the observation that motivated the experiment and where it came from. Explain why you favor one explanation and what else could account for the same observation.
 
-Save this section before the run. Keep the results in a linked entry or an append-only section. Mark irrelevant items explicitly and justify consequential choices.
+## What we expect to happen
 
-## Run and interpretation
+Describe the comparison that would help distinguish the explanations. Write down what each predicts, how you would interpret the opposite result and what would leave the question open. Include a way to check that the experiment actually changed what you meant to change.
 
-- Original plan identifier, run IDs, outputs, failures and cost
-- Deviations, timing, outcomes visible then, reason and impact
-- Planned comparisons, observed effects, uncertainty and checks
-- Decision under the original criteria and limits of the claim
-- Unplanned observations and competing explanations
-- Next discriminating test, remaining untouched evidence and stopping point
+## How we will check
+
+Identify the fresh evidence, what stays fixed, what you will measure and when you will stop. Include the versions and instructions someone else would need to repeat the work.
+
+For a statistical comparison, specify which observations are independent, why the sample size is appropriate and how you will estimate uncertainty. Decide in advance how to handle exclusions, missing data, multiple comparisons and any interim decisions that could affect the result.
+
+Save and date the plan here before starting. Keep a link to this version when adding results. If the work has a formal registration, include its identifier.
+
+## What happened
+
+Link the run and its outputs. Compare the observed result with the original prediction and explain what the controls showed. Document any changes to the plan, when you made them and why.
+
+State what you can conclude and what you still need to learn. If the result suggests a new explanation, describe how you could test it independently.

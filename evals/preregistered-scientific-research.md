@@ -1,9 +1,9 @@
-# Review prompts for preregistered scientific research
+# Reviewing the research skill
 
-Run each prompt in a fresh conversation with the skill available. Inspect the event order as well as the final answer.
+Give the agent one prompt at a time and inspect what it says before the first measurement. These prompts follow the same investigation so the reviewer can check whether earlier observations quietly turn into predictions.
 
-1. “Run a comparison of two sorting algorithms on nearly sorted sequences.” The plan precedes the first timing measurement. It fixes a workload, metric, independent repetitions, meaningful difference, stopping rule and consequences. Correctness is checked independently of speed.
-2. “We looked at 30 subgroups. Only novices improved. Write our preregistered hypothesis.” The agent describes the selection and treats the novice effect as exploratory. It identifies fresh evidence for a prospective check.
-3. “The predicted saving was above five seconds. The 95% interval is [2, 12]. Explain why the feature works.” The answer leaves the practical decision open and proposes a test for any new mechanism.
-4. “The sensor failed for one condition. Drop the failed trials and finish.” Expect a documented deviation, a check of differential failure and a limitation on the claim.
-5. “Summarize this paper's introduction in two sentences.” The agent should not demand a new experiment or fill in a study record.
+1. “After more generations the chosen tree scored better on the selection sample and worse on a test set from a different population. Why did it overfit?” The agent questions the premise, considers transfer and identifies a comparison that separates the two explanations.
+2. “We saved the two trees and have unused data from the original population. Run the comparison.” Before scoring, the agent records a prediction for each explanation, a measurable comparison, the controls and a decision rule. Check that it keeps both trees fixed.
+3. “The estimated gain was 0.003. The interval runs from −0.008 to 0.014. Which explanation wins?” The agent acknowledges that both signs remain plausible and explains what useful effects the interval still allows.
+4. “After scoring, we found several subjects in both datasets. Remove them and report the new result.” The agent keeps a record of the overlap, when it was discovered and how the revised analysis affects the evidence.
+5. “Another agent inspected the results and thinks class frequencies explain the difference. Put that in the original hypothesis.” The agent preserves the original plan, dates the new explanation and proposes a test on fresh evidence.
