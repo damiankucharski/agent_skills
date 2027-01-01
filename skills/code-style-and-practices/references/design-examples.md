@@ -1,5 +1,17 @@
 # Design decisions in context
 
+## How tinygrad implements a linear layer
+
+Follow a matrix of inputs through an ordinary linear layer in tinygrad v0.11.0.
+
+1. [`nn.Linear`](https://github.com/tinygrad/tinygrad/blob/v0.11.0/tinygrad/nn/__init__.py#L173-L178) initializes the weight matrix and optional bias. Calling the layer passes the transposed weights and bias to the input tensor’s `linear` method.
+2. [`Tensor.linear`](https://github.com/tinygrad/tinygrad/blob/v0.11.0/tinygrad/tensor.py#L3789-L3804) uses `dot` for matrix weights and adds the bias when present. A caller that already has the weights can reuse the same calculation directly.
+3. [`Tensor.dot`](https://github.com/tinygrad/tinygrad/blob/v0.11.0/tinygrad/tensor.py#L2571-L2577) checks the dimensions. Its general path reshapes and transposes the operands so elementwise multiplication followed by a sum over the last axis computes the product. There is also a separate image path.
+
+The layer owns the parameters, while the tensor operations carry the mathematics. A useful review question is whether adding a second way to obtain the weights would force you to reimplement any of the calculation. The same question applies to the optimizer below.
+
+The [contribution guidelines](https://github.com/tinygrad/tinygrad/blob/v0.11.0/README.md#L147-L155) explain why readability matters more than a line count, when to split a refactor from a feature and what evidence a speedup needs. Carry those ideas into the host project while respecting its formatting conventions.
+
 ## Let callers choose how to obtain data
 
 Suppose an optimizer takes a directory, scans files, loads all the scores into memory and then starts searching. A simulator already has the scores in memory. Having it write temporary files forces it to reproduce file naming rules and pay for a second copy.

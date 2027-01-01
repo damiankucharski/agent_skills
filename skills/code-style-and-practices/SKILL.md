@@ -7,6 +7,16 @@ description: Guide code style, design and review when implementing features, fix
 
 Start with a real caller. Write down what it should be able to do after the change, then trace the current path from input to result. For a small fix this may take only a few lines of code inspection. For a public interface, sketch the common call and one likely failure before choosing the types.
 
+## Use tinygrad as a starting point for design
+
+George Hotz’s [tinygrad](https://github.com/tinygrad/tinygrad) is a primary influence on the coding style here. When adding a feature, first try to express it as a composition of operations the project already understands. If that turns out to be awkward, look for a simpler underlying operation that would make both the existing and new cases easy to express.
+
+Before adding a special case, check which differences are essential. Sometimes normalizing the inputs once lets you delete several branches. Sometimes the special case protects numerical accuracy or performance. Keep it when you can demonstrate the need and test it against the simpler path.
+
+Judge the result by how much a reader has to understand to change the behavior. A few named intermediate values can make a calculation much easier to verify. Packing the same decisions into a one-liner saves the reader no work. When a small refactor makes the feature almost trivial, make that refactor easy to review on its own.
+
+See [how tinygrad implements a linear layer](references/design-examples.md#how-tinygrad-implements-a-linear-layer) for a concrete example.
+
 ## Decide what belongs together
 
 Read the project's instructions, adjacent tests, build configuration and a representative implementation. Follow local conventions where they work. If an existing convention causes the problem, explain the cost and make a deliberate change at its source.
