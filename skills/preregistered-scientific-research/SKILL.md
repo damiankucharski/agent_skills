@@ -9,13 +9,11 @@ Keep one ledger for the investigation. Use the project's existing log, create `r
 
 ## When several experiments serve one goal
 
-Record the goal, the selection rule and the stopping point. Set aside the evidence and resources you'll need for a final assessment. Work out how many complete attempts you can afford, including the cost of checking a promising result.
+Write down what you're trying to achieve and how you'll judge success. If you're comparing alternatives, decide how you'll choose among them and keep independent evidence for the final assessment.
 
-Before spending part of the budget on a preliminary test, explain which decision it could change and whether you'll still be able to act on the result. If you plan to use a cheaper test repeatedly, check whether it preserves the comparison that matters.
+After each experiment, explain how the result affects the overall goal. When choosing what to try next, weigh the cost of each experiment against what you could learn from it.
 
-After each trial, record what happened to your prediction, which option now leads and what you can still afford. Choose the next experiment based on what still stands in the way of the goal.
-
-If agents are part of what you're studying, save the instructions and starting material each received. Record the model and settings you can verify, the tools and budget available to each agent, and any intervention during the run. Mark missing details as unknown.
+If you're studying agents, record the instructions, inputs, tools and any limits each agent received. Include the model and settings you can verify, note any interventions and mark missing details as unknown.
 
 ## Before you look at the result
 
