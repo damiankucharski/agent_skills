@@ -1,26 +1,28 @@
 ---
 name: preregistered-scientific-research
-description: Use the scientific method to plan experiments, investigate a question or interpret findings. Keep a research ledger that separates predictions made before each test from conclusions drawn afterwards.
+description: Use the scientific method to plan experiments, investigate a question or interpret findings. Keep a chronological research ledger that separates predictions made before each test from conclusions drawn afterwards.
 ---
 
 # Preregistered scientific research
 
-Keep one chronological research ledger for the investigation. Read the previous entries before deciding what to test next. Use the project's existing log or create `research-ledger.md`. If you only have the conversation, record each step there.
+Keep one research ledger for the investigation. Use the existing log or create `research-ledger.md`. If you only have the conversation, use dated messages. When you resume, read the last entry to see what the team has already tried, what remains uncertain and which evidence is still available for an independent test.
 
-## Before the experiment
+## Before running an experiment
 
-Save a dated entry **before running the experiment or looking at its results**.
+Start a dated entry with the observation that prompted the question. Explain what you think is happening and what else could account for it. Choose a comparison where the explanations predict different outcomes. If they predict the same thing, refine the question or change the experiment.
 
-- **Question and hypothesis.** What are you trying to explain, and what do you think is happening?
-- **Test.** What will you change, hold constant and measure? Choose a comparison that can distinguish your hypothesis from a plausible alternative.
-- **Prediction.** What do you expect to observe if you are right? Decide which outcomes would support the hypothesis, count against it or leave the question open, and what you would do in each case.
+**Save the prediction and its consequences before you see the result.** Describe what you expect to measure, how large a difference would matter and why. Decide what would count against your hypothesis, what would leave the question open and what you would do in each case.
+
+Give the next researcher enough information to repeat the test. Record what you will vary, what stays fixed, how you will measure the effect and when you will stop. Include a way to check that the experiment actually changes what you intended. Link to the exact procedure and inputs when that is clearer than describing them in prose.
+
+If you are still exploring, record the question and the scope of the search. Use what you discover to formulate a prediction you can test on fresh evidence.
 
 ## After the experiment
 
-Append the observations to the same entry, preserving the original prediction. Record any changes to the plan and when you made them.
+Append the observations and a link to the underlying results. Compare them with your original prediction, including the size and uncertainty of the effect. If a check failed or you changed the procedure, record why, what you had already seen and how that affects the conclusion. Preserve the earlier entry.
 
-Compare the result with your prediction and state what the evidence supports. If the result is inconclusive, explain what remains uncertain and how the next experiment could resolve it.
+State what the evidence supports and which alternatives remain plausible. When a result is inconclusive, identify what prevented a decision and how the next experiment could resolve it.
 
-An explanation you thought of after seeing the result is a hypothesis for the next entry. Write down what it predicts and test it on fresh evidence. The same applies to ideas that emerge during exploration.
+An explanation that first occurred to you after seeing the result is a hypothesis for the next entry. Specify what it predicts and which fresh evidence could challenge it. This applies equally to explanations suggested by another agent.
 
 Daniel Lakens, [Preregistration and Transparency](https://lakens.github.io/statistical_inferences/13-prereg.html).
